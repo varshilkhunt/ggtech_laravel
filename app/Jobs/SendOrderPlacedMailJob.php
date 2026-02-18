@@ -17,6 +17,8 @@ class SendOrderPlacedMailJob implements ShouldQueue
 
     public $orderId;
 
+    
+
     public function __construct($orderId)
     {
         $this->orderId = $orderId;
