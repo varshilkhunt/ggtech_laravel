@@ -235,11 +235,6 @@ class CartController extends Controller
         ]);
     }
 
-    
-
-   
-
-
 
     // ================= BUY NOW =================
     public function buyNow(Request $request)
