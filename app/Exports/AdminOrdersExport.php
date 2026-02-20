@@ -13,6 +13,7 @@ class AdminOrdersExport implements FromCollection, WithHeadings
         return Order::select(
             'id',
             'user_id',
+            'full_name',
             'total_amount',
             'status',
             'created_at'
@@ -24,6 +25,7 @@ class AdminOrdersExport implements FromCollection, WithHeadings
         return [
             'Order ID',
             'User ID',
+            'Name',
             'Total Amount',
             'Status',
             'Order Date'
