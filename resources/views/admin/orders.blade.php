@@ -5,6 +5,11 @@
 <div class="container mt-4">
     <h2 class="mb-4">All Orders</h2>
 
+        <a href="{{ route('admin.export.orders') }}" 
+        class="btn btn-success mb-3">
+        Export Orders (Excel)
+        </a>
+
     <div class="table-responsive">
         <table id="ordersTable" class="table table-bordered table-striped align-middle text-center">
 

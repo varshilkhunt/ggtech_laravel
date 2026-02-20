@@ -10,7 +10,8 @@ use App\Http\Controllers\WishlistController;
 use App\Http\Controllers\OrderController;
 use Barryvdh\DomPDF\Facade\Pdf;
 use App\Http\Controllers\HomeController;
-
+use App\Exports\AdminOrdersExport;
+use Maatwebsite\Excel\Facades\Excel;
 
 Route::get('/', [HomeController::class, 'dashboard'])->name('dashboard');
 
@@ -44,7 +45,9 @@ Route::middleware([\App\Http\Middleware\AdminAuth::class])->group(function () {
 
     Route::get('categories/{id}/products', [CategoryController::class, 'products'])->name('categories.products');
     Route::put('/admin/order-status/{id}', [OrderController::class, 'updateStatus'])->name('admin.order.status');
-
+    Route::get('/admin/export-orders', function () {
+        return Excel::download(new AdminOrdersExport, 'admin-orders.xlsx');
+    })->name('admin.export.orders');
 });
 
 //cart
