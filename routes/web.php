@@ -90,5 +90,3 @@ Route::get('/invoice/{id}', [OrderController::class, 'downloadInvoice'])
     ->name('invoice.download');
 
 
-
-
